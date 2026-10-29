@@ -1,4 +1,4 @@
-const RUNTIME_VERSION = "2.0.0";
+const RUNTIME_VERSION = "2.0.1";
 
 function installerVersion() {
   return String(INSTALLER.version || RUNTIME_VERSION).trim();
@@ -158,9 +158,20 @@ async function showError(error) {
 async function presentItemMenu() {
   const alert = new Alert();
   alert.title = installerTitle();
-  alert.message = INSTALLER.deleteSelf
-    ? "Choose what to install. Bundle versions are shown on each option. This installer script will be removed afterward."
-    : "Choose what to install. Bundle versions are shown on each option.";
+  const itemLines = (INSTALLER.items || [])
+    .map((item) => {
+      const name = item.label || item.scriptName;
+      const desc = item.description ? ` — ${item.description}` : "";
+      const ver = item.bundleVersion ? `\n  (${item.bundleVersion})` : "";
+      return `• ${name}${desc}${ver}`;
+    })
+    .join("\n");
+  const tail = INSTALLER.deleteSelf
+    ? "This installer script will be removed afterward."
+    : "";
+  alert.message = ["Choose what to install:", itemLines, tail]
+    .filter(Boolean)
+    .join("\n\n");
 
   for (const item of INSTALLER.items) {
     alert.addAction(`Install ${item.label || item.scriptName}`);

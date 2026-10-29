@@ -21,7 +21,7 @@ const installersDir = path.join(scriptsDir, "installers");
 const distDir = path.join(scriptsDir, "dist");
 const runtimePath = path.join(scriptsDir, "ScriptInstall.runtime.js");
 
-const INSTALLER_RUNTIME_VERSION = "2.0.0";
+const INSTALLER_RUNTIME_VERSION = "2.0.1";
 
 const GENERIC_HEADER = `// ScriptInstall.js
 //
@@ -100,13 +100,17 @@ function enrichInstaller(installer) {
 
     if (bundleVersion) {
       next.bundleVersion = bundleVersion;
-      const baseName =
-        item.scriptName === "SmartTranslatePro"
-          ? "SmartTranslate Pro"
-          : item.scriptName === "SmartTranslate"
-            ? "SmartTranslate"
-            : item.scriptName;
-      next.label = `${baseName} ${bundleVersion}`;
+      // Keep author-provided friendly labels for the Scriptable Alert buttons.
+      // Bundle version stays on item.bundleVersion (shown in the menu message).
+      if (!item.label || !String(item.label).trim()) {
+        const baseName =
+          item.scriptName === "SmartTranslatePro"
+            ? "SmartTranslate Pro"
+            : item.scriptName === "SmartTranslate"
+              ? "SmartTranslate"
+              : item.scriptName;
+        next.label = `${baseName} ${bundleVersion}`;
+      }
     }
 
     return next;
