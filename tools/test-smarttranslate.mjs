@@ -578,6 +578,69 @@ async function testInstallerNon2xx() {
   }
 }
 
+async function runGeneratedInstaller({ body, fileManager }) {
+  const { Request } = makeRequestMock([{ status: 200, body }]);
+  const writes = [];
+  const alerts = [];
+  class Alert {
+    addAction() {}
+    async presentAlert() { alerts.push(`${this.title} | ${this.message}`); return 0; }
+  }
+  const fm = fileManager || {
+    documentsDirectory: () => "/docs",
+    joinPath: (a, b) => `${a}/${b}`,
+    fileExists: () => false,
+    writeString: (p) => writes.push(p),
+    remove() {}
+  };
+  let completed = false;
+  const code = `(async()=>{ ${read("scripts/dist/install-smarttranslate.js")} })()`;
+  await vm.runInNewContext(code, {
+    Request, Alert, console,
+    FileManager: fileManager ? fileManager.FileManager : { iCloud: () => fm, local: () => fm },
+    Script: { name: () => "Installer", complete() { completed = true; } },
+    Safari: { open() {} }
+  });
+  return { writes, alerts, completed };
+}
+
+async function testInstallerOnboardingFixes() {
+  console.log("\nInstaller version check and iCloud message");
+  const generated = read("scripts/dist/install-smarttranslate.js");
+  const installer = JSON.parse(generated.match(/const INSTALLER = (\{[\s\S]*?\n\});/)[1]);
+  for (const item of installer.items) {
+    const distFile = item.url.match(/\/([^/]+\.js)$/)[1];
+    const distVersion = read(`scripts/dist/${distFile}`).match(/^\/\/ Version:\s*(.+)$/m)?.[1]?.trim();
+    check(`installer ${item.scriptName} mustContain is its bundleVersion`,
+      item.bundleVersion && item.mustContain === item.bundleVersion && item.bundleVersion === distVersion,
+      JSON.stringify({ mustContain: item.mustContain, bundleVersion: item.bundleVersion, distVersion }));
+  }
+
+  const v1 = installer.items[0];
+  const stale = read(`scripts/dist/SmartTranslate.js`).split(v1.bundleVersion).join("1.0.0-old-standalone");
+  const staleRun = await runGeneratedInstaller({ body: stale });
+  check("installer rejects a stale cached bundle (no save)", staleRun.writes.length === 0, JSON.stringify(staleRun.writes));
+  check("installer stale bundle shows Install failed naming the version",
+    staleRun.alerts.some((a) => a.startsWith("Install failed |") && a.includes(v1.bundleVersion)),
+    JSON.stringify(staleRun.alerts));
+
+  const current = await runGeneratedInstaller({ body: read(`scripts/dist/SmartTranslate.js`) });
+  check("installer saves the current bundle", current.writes.length === 1, JSON.stringify(current.alerts));
+
+  const noStorage = await runGeneratedInstaller({
+    body: read(`scripts/dist/SmartTranslate.js`),
+    fileManager: { FileManager: {
+      iCloud() { throw new Error("iCloud is not enabled for Scriptable"); },
+      local() { throw new Error("raw local storage error"); }
+    } }
+  });
+  const failAlert = noStorage.alerts.find((a) => a.startsWith("Install failed |")) || "";
+  check("installer storage failure shows the iCloud Drive message",
+    failAlert.includes("Turn on iCloud Drive and allow Scriptable") && !failAlert.includes("raw local storage error") && !failAlert.includes("iCloud is not enabled"),
+    JSON.stringify(noStorage.alerts));
+  check("installer storage failure still completes", noStorage.completed, "Script.complete not called");
+}
+
 function testOptionalDeepL() {
   console.log("\nDeepL (optional)");
   const key = process.env.DEEPL_API_KEY || "";
@@ -616,6 +679,7 @@ async function main() {
   await testElevenLabs401();
   await testVerifyDeepLKeyErrors();
   await testInstallerNon2xx();
+  await testInstallerOnboardingFixes();
   testOptionalDeepL();
 
   console.log(`\n${passed} passed, ${failed} failed`);

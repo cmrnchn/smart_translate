@@ -20,7 +20,7 @@ const INSTALLER = {
       "label": "SmartTranslate (v1)",
       "url": "https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslate.js",
       "minBytes": 5000,
-      "mustContain": "async function main",
+      "mustContain": "1.2.2-standalone",
       "description": "translate, speak, conversation",
       "bundleVersion": "1.2.2-standalone"
     },
@@ -29,7 +29,7 @@ const INSTALLER = {
       "label": "SmartTranslate Pro",
       "url": "https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslatePro.js",
       "minBytes": 5000,
-      "mustContain": "async function main",
+      "mustContain": "1.2.2-pro-standalone",
       "description": "same + library, people, export",
       "bundleVersion": "1.2.2-pro-standalone"
     }
@@ -52,14 +52,24 @@ function installerTitle() {
   return version ? `${title} v${version}` : title;
 }
 
+const STORAGE_UNAVAILABLE_MESSAGE =
+  "Scriptable couldn't open a folder to save the script. Turn on iCloud Drive and allow Scriptable (Settings → your name → iCloud → iCloud Drive), then run the installer again.";
+
 function getFileManager() {
   // Prefer iCloud; fall back to on-device storage when iCloud is unavailable.
+  // If neither works, show a plain iCloud Drive message, not the raw error.
   try {
     const fm = FileManager.iCloud();
     fm.documentsDirectory();
     return fm;
-  } catch (error) {
-    return FileManager.local();
+  } catch (iCloudError) {
+    try {
+      const fm = FileManager.local();
+      fm.documentsDirectory();
+      return fm;
+    } catch (localError) {
+      throw new Error(STORAGE_UNAVAILABLE_MESSAGE);
+    }
   }
 }
 

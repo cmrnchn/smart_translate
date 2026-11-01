@@ -100,6 +100,9 @@ function enrichInstaller(installer) {
 
     if (bundleVersion) {
       next.bundleVersion = bundleVersion;
+      // Require the exact bundle version in the download so a stale cached
+      // raw URL fails validation instead of installing an old build.
+      next.mustContain = bundleVersion;
       // Keep author-provided friendly labels for the Scriptable Alert buttons.
       // Bundle version stays on item.bundleVersion (shown in the menu message).
       if (!item.label || !String(item.label).trim()) {

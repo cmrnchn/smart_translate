@@ -10,14 +10,24 @@ function installerTitle() {
   return version ? `${title} v${version}` : title;
 }
 
+const STORAGE_UNAVAILABLE_MESSAGE =
+  "Scriptable couldn't open a folder to save the script. Turn on iCloud Drive and allow Scriptable (Settings → your name → iCloud → iCloud Drive), then run the installer again.";
+
 function getFileManager() {
   // Prefer iCloud; fall back to on-device storage when iCloud is unavailable.
+  // If neither works, show a plain iCloud Drive message, not the raw error.
   try {
     const fm = FileManager.iCloud();
     fm.documentsDirectory();
     return fm;
-  } catch (error) {
-    return FileManager.local();
+  } catch (iCloudError) {
+    try {
+      const fm = FileManager.local();
+      fm.documentsDirectory();
+      return fm;
+    } catch (localError) {
+      throw new Error(STORAGE_UNAVAILABLE_MESSAGE);
+    }
   }
 }
 
