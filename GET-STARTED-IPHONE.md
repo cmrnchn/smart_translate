@@ -14,7 +14,7 @@ Give this page to anyone who only has an iPhone. They do **not** need a Mac, Git
 | Internet | Yes | To download the app and translate |
 | [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) | Yes | Free from the App Store |
 | [DeepL API key](https://www.deepl.com/your-account/keys) | Yes | Free tier is fine (key ends in `:fx`) |
-| iCloud Drive (signed in, on for Scriptable) | **Required** | Installer and app save via iCloud. Settings → [your name] → iCloud → iCloud Drive, and allow Scriptable. |
+| iCloud Drive (signed in, on for Scriptable) | Recommended | Syncs scripts, conversations, and settings. Settings → [your name] → iCloud → iCloud Drive, and allow Scriptable. Without it, SmartTranslate saves locally on this iPhone only. |
 
 ---
 
@@ -137,7 +137,7 @@ From the home screen you can:
 ### Manual install (if the installer fails)
 
 1. Open Scriptable → **+** new script.  
-2. Name it **SmartTranslate** (exactly).  
+2. Name it exactly **SmartTranslate** for v1 or **SmartTranslatePro** for Pro (the same names the installer uses).  
 3. Paste the **entire** contents of one of these links, then Run:
 
    - **v1:** https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslate.js  
@@ -160,5 +160,5 @@ From the home screen you can:
 ## Privacy note
 
 - Your DeepL key is stored in **Scriptable Keychain** on your device.  
-- Conversation data is stored in **iCloud** under the SmartTranslate folder (iCloud Drive required).  
+- Conversation data is stored in **iCloud** under the SmartTranslate folder when iCloud Drive is on (recommended). Without it, SmartTranslate saves locally on this iPhone only.  
 - Translation requests go to **DeepL’s servers** (and optionally ElevenLabs if you add that key).

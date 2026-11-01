@@ -34,6 +34,6 @@ Both are included in the one installer — they tap one of those two buttons at 
 
 ## What trips new users up
 
-- **iCloud Drive must be on** (and allowed for Scriptable) — the installer and app save there.
+- **iCloud Drive is recommended** (and allowed for Scriptable) — the installer and app save there. Without it, SmartTranslate saves locally on that iPhone only.
 - **First launch is setup only** (DeepL key + languages), then the app exits. They run it **a second time** to translate.
 - They need a **DeepL API key** (free API keys end in `:fx`), not just a DeepL Translator login.

@@ -6,7 +6,7 @@ Scriptable app for bidirectional translation with optional conversation transcri
 
 **Sending to a friend?** Copy **[SHIP-TO-FRIEND.txt](SHIP-TO-FRIEND.txt)** (add your DeepL key in the private message only — never commit it to git).
 
-**Requirements:** Scriptable, **iCloud Drive on** (allowed for Scriptable — required), and a **DeepL API key** (free API keys end in `:fx`; a DeepL Translator login alone won't work).
+**Requirements:** Scriptable and a **DeepL API key** (free API keys end in `:fx`; a DeepL Translator login alone won't work). **iCloud Drive** (allowed for Scriptable) is recommended; without it, SmartTranslate saves locally on that iPhone only.
 
 ## Install (easiest — installer script)
 
@@ -23,7 +23,7 @@ The installer downloads the bundle, saves it as a real Scriptable script with th
 ## Install (manual — one script)
 
 1. Open **Scriptable**.
-2. Create one new script (any name, e.g. `SmartTranslate`).
+2. Create one new script named exactly `SmartTranslate` (for Pro: `SmartTranslatePro`), the same names the installer uses.
 3. Paste the entire contents of [`scripts/dist/SmartTranslate.js`](scripts/dist/SmartTranslate.js).
 4. Run it and complete setup (DeepL API key required). Setup exits when done — run the script **again** to translate.
 

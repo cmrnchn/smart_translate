@@ -6,8 +6,9 @@ STEP 1 — Install Scriptable (free)
 1. Open the App Store
 2. Search: Scriptable (by Simon Støvring)
 3. Install and open it once
-4. Make sure iCloud Drive is ON and allowed for Scriptable
-   (Settings → your name → iCloud → iCloud Drive). It's required.
+4. Recommended: turn iCloud Drive ON and allow Scriptable
+   (Settings → your name → iCloud → iCloud Drive). Without it,
+   SmartTranslate saves locally on this iPhone only.
 
 https://apps.apple.com/app/scriptable/id1405459188
 

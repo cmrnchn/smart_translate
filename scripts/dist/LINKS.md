@@ -2,7 +2,7 @@
 
 Canonical branch: **main** (installer + bundles). Current bundles: v1 `1.2.2-standalone`, Pro `1.2.2-pro-standalone`; installer `2.0.2`.
 
-Requirements: Scriptable, **iCloud Drive on** (allowed for Scriptable), and a **DeepL API key** (free `:fx` key is fine — not just a Translator login).
+Requirements: Scriptable and a **DeepL API key** (free `:fx` key is fine — not just a Translator login). **iCloud Drive** (allowed for Scriptable) is recommended; without it, SmartTranslate saves locally on that iPhone only.
 
 ## Easiest: Installer (recommended)
 
@@ -22,7 +22,7 @@ Buttons: **Install SmartTranslate (v1)** or **Install SmartTranslate Pro**.
 
 ## Manual install (paste full bundle)
 
-Paste either raw file into **one** Scriptable script (any name). Prefer the installer above — full bundles are ~100KB+ and hard to Select All on iPhone Safari.
+Paste either raw file into **one** Scriptable script named exactly `SmartTranslate` (v1) or `SmartTranslatePro` (Pro), the same names the installer uses. Prefer the installer above — full bundles are ~100KB+ and hard to Select All on iPhone Safari.
 
 ### SmartTranslate (v1)
 
