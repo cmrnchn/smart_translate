@@ -21,7 +21,7 @@ const installersDir = path.join(scriptsDir, "installers");
 const distDir = path.join(scriptsDir, "dist");
 const runtimePath = path.join(scriptsDir, "ScriptInstall.runtime.js");
 
-const INSTALLER_RUNTIME_VERSION = "2.0.1";
+const INSTALLER_RUNTIME_VERSION = "2.0.2";
 
 const GENERIC_HEADER = `// ScriptInstall.js
 //

@@ -1,6 +1,6 @@
 {
   "title": "SmartTranslate Installer",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "deleteSelf": true,
   "runAfterInstall": true,
   "confirmOverwrite": true,

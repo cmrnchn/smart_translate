@@ -1,4 +1,4 @@
-const RUNTIME_VERSION = "2.0.1";
+const RUNTIME_VERSION = "2.0.2";
 
 function installerVersion() {
   return String(INSTALLER.version || RUNTIME_VERSION).trim();

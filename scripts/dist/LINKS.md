@@ -1,6 +1,6 @@
 # SmartTranslate distributable links
 
-Canonical branch: **main** (installer + bundles). Current bundles: v1 `1.2.1-standalone`, Pro `1.2.1-pro-standalone`; installer `2.0.1`.
+Canonical branch: **main** (installer + bundles). Current bundles: v1 `1.2.2-standalone`, Pro `1.2.2-pro-standalone`; installer `2.0.2`.
 
 Requirements: Scriptable, **iCloud Drive on** (allowed for Scriptable), and a **DeepL API key** (free `:fx` key is fine — not just a Translator login).
 

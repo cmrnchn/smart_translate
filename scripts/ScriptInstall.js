@@ -6,7 +6,7 @@
 // 1. Edit INSTALLER below (or use a preconfigured install-*.js from scripts/dist/).
 // 2. Paste this entire file into Scriptable and run it once.
 //
-// Version: 2.0.1
+// Version: 2.0.2
 
 // ============================================================
 // CONFIGURE YOUR INSTALL
@@ -14,7 +14,7 @@
 
 const INSTALLER = {
   "title": "Script Installer",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "deleteSelf": true,
   "runAfterInstall": true,
   "confirmOverwrite": true,
@@ -25,7 +25,7 @@ const INSTALLER = {
 // INSTALLER RUNTIME (usually no need to edit below)
 // ============================================================
 
-const RUNTIME_VERSION = "2.0.1";
+const RUNTIME_VERSION = "2.0.2";
 
 function installerVersion() {
   return String(INSTALLER.version || RUNTIME_VERSION).trim();
