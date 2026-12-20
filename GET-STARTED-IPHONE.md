@@ -14,7 +14,7 @@ Give this page to anyone who only has an iPhone. They do **not** need a Mac, Git
 | Internet | Yes | To download the app and translate |
 | [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) | Yes | Free from the App Store |
 | [DeepL API key](https://www.deepl.com/your-account/keys) | Yes | Free tier is fine (key ends in `:fx`) |
-| iCloud (signed in) | Recommended | Syncs conversations and settings. Without iCloud, SmartTranslate saves them on this iPhone only (Scriptable's local Documents folder). |
+| iCloud Drive (signed in, on for Scriptable) | Recommended | Syncs conversations and settings. Settings → [your name] → iCloud → iCloud Drive, and allow Scriptable. Without it, SmartTranslate saves on this iPhone only (Scriptable's local Documents folder). |
 
 ---
 
@@ -37,7 +37,7 @@ The installer is a small script you paste into Scriptable **once**. It downloads
 
 1. Open **Safari** and go to this link:
 
-   **https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/install-smarttranslate.js**
+   **https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/install-smarttranslate.js**
 
 2. Wait for the page to load (you will see JavaScript code).
 3. Tap anywhere on the code, then **Select All** → **Copy**.
@@ -67,8 +67,8 @@ When the installer runs, pick one:
 
 | Option | Best for |
 |--------|----------|
-| **SmartTranslate (v1)** | Translate, speak, and conversation mode |
-| **SmartTranslate Pro** | Same plus library, people, and export features |
+| **Install SmartTranslate (v1)** | Translate, speak, and conversation mode |
+| **Install SmartTranslate Pro** | Same plus library, people, and export features |
 
 The installer will:
 
@@ -81,28 +81,38 @@ The installer will:
 
 ---
 
-## Step 5 — Add your DeepL API key (one time)
+## Step 5 — First run is setup (then run again)
 
-SmartTranslate needs a DeepL key to translate. You only enter it once; it stays in your iPhone Keychain.
+The first time the app opens it runs a short setup wizard (DeepL key + languages), then shows **Setup Complete** and exits. That is normal.
 
-**In the app:** open **Settings → API Keys** for the setup wizard. You can view masked keys, copy them back to the clipboard, replace them, test them, or open the DeepL / ElevenLabs sign-up pages.
+1. Open **Scriptable** again.
+2. Tap **SmartTranslate** or **SmartTranslatePro** → **Run**.
+3. Now you get the home screen (Type / Paste / Dictate / Conversation / Settings).
+
+---
+
+## Step 6 — Add your DeepL API key (one time)
+
+SmartTranslate needs a DeepL **API** key to translate. You only enter it once; it stays in your iPhone Keychain.
+
+**On first launch** the app prompts for DeepL automatically (you do not need Settings yet).
 
 **If a friend sent you a key in a private message:** paste that when the app asks.
 
 **Otherwise:**
-1. Get a free key: https://www.deepl.com/your-account/keys  
-   - Sign up if needed.  
-   - Free keys usually end with **`:fx`** — that is normal.
-2. When SmartTranslate asks for your **DeepL API key**, paste the key and save.
-3. You can change it later in the app: **Settings → API Keys**.
+1. Open https://www.deepl.com/your-account/keys (create a DeepL account if needed).
+2. Create a **DeepL API** key (Free API is fine). This is **not** the same as only signing up for the DeepL Translator website.
+3. Free API keys usually end with **`:fx`** — that is normal.
+4. Paste the key when SmartTranslate asks, then save.
+5. Later you can manage keys in-app: **Settings → API Keys** (view masked, replace, test, or open sign-up pages).
 
 **Optional:** ElevenLabs voice — only if you want premium text-to-speech. Skip it and use Apple’s built-in voice.
 
 ---
 
-## Step 6 — Use the app
+## Step 7 — Use the app
 
-Open **Scriptable** → tap **SmartTranslate** (or **SmartTranslatePro**) → **Run**.
+Open **Scriptable** → tap **SmartTranslate** (or **SmartTranslatePro**) → **Run** (a second time after setup).
 
 From the home screen you can:
 
@@ -118,8 +128,9 @@ From the home screen you can:
 | Problem | What to try |
 |---------|-------------|
 | “Could not download” / network error | Check Wi‑Fi or cellular; try again. |
+| Install fails / script missing and iCloud is off | Turn on **iCloud Drive** and allow **Scriptable**, then re-run the installer. |
 | Installer page won’t copy in Safari | Use a computer to copy the file and AirDrop it, or use **manual install** below. |
-| DeepL key rejected | Make sure you copied the full key. Free keys end in `:fx`. |
+| DeepL key rejected | Use a DeepL **API** key (not Translator-only login). Copy the full key. Free API keys end in `:fx`. |
 | Script missing after install | Look in Scriptable for **SmartTranslate** or **SmartTranslatePro** (exact names). |
 | “No file to import at SmartTranslateShared” | You used a modular file by mistake — use the **installer** or the **single-file** links below. |
 
@@ -129,8 +140,8 @@ From the home screen you can:
 2. Name it **SmartTranslate** (exactly).  
 3. Paste the **entire** contents of one of these links, then Run:
 
-   - **v1:** https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/SmartTranslate.js  
-   - **Pro:** https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/SmartTranslatePro.js  
+   - **v1:** https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslate.js  
+   - **Pro:** https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslatePro.js  
 
 ---
 
@@ -140,14 +151,14 @@ From the home screen you can:
 |------|------|
 | Scriptable (App Store) | https://apps.apple.com/app/scriptable/id1405459188 |
 | DeepL API keys | https://www.deepl.com/your-account/keys |
-| SmartTranslate installer | https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/install-smarttranslate.js |
-| SmartTranslate v1 (manual) | https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/SmartTranslate.js |
-| SmartTranslate Pro (manual) | https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/SmartTranslatePro.js |
+| SmartTranslate installer | https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/install-smarttranslate.js |
+| SmartTranslate v1 (manual) | https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslate.js |
+| SmartTranslate Pro (manual) | https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/SmartTranslatePro.js |
 
 ---
 
 ## Privacy note
 
 - Your DeepL key is stored in **Scriptable Keychain** on your device.  
-- Conversation data is stored in **iCloud** under the SmartTranslate folder when iCloud is enabled, otherwise in Scriptable's **local** Documents folder on this device.  
+- Conversation data is stored in **iCloud** under the SmartTranslate folder when iCloud Drive is on, otherwise in Scriptable's **local** Documents folder on this device.  
 - Translation requests go to **DeepL’s servers** (and optionally ElevenLabs if you add that key).

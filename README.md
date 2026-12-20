@@ -6,13 +6,15 @@ Scriptable app for bidirectional translation with optional conversation transcri
 
 **Sending to a friend?** Copy **[SHIP-TO-FRIEND.txt](SHIP-TO-FRIEND.txt)** (add your DeepL key in the private message only — never commit it to git).
 
+**Requirements:** Scriptable, **iCloud Drive on** (allowed for Scriptable — required), and a **DeepL API key** (free API keys end in `:fx`; a DeepL Translator login alone won't work).
+
 ## Install (easiest — installer script)
 
 1. On your iPhone, open the installer raw link in [`scripts/dist/LINKS.md`](scripts/dist/LINKS.md) (`install-smarttranslate.js`).
 2. In **Scriptable**, create one new script (any name), paste the installer, and **run it once**.
 3. Choose **Install SmartTranslate 1.2.0-standalone** (v1) or **Install SmartTranslate Pro 1.2.0-pro-standalone**. (The labels show the bundle version from `scripts/dist/`.)
 
-The installer downloads the bundle, saves it as a real Scriptable script with the correct name, **removes itself**, and opens the app. Next time, run `SmartTranslate` or `SmartTranslatePro` directly from your script list.
+The installer downloads the bundle, saves it as a real Scriptable script with the correct name, **removes itself**, and opens the app. **First launch is setup only** (DeepL + languages), then the app exits — run `SmartTranslate` or `SmartTranslatePro` again from your script list to translate.
 
 ### Generic installer for other scripts
 
@@ -23,7 +25,7 @@ The installer downloads the bundle, saves it as a real Scriptable script with th
 1. Open **Scriptable**.
 2. Create one new script (any name, e.g. `SmartTranslate`).
 3. Paste the entire contents of [`scripts/dist/SmartTranslate.js`](scripts/dist/SmartTranslate.js).
-4. Run it and complete setup (DeepL key required).
+4. Run it and complete setup (DeepL API key required). Setup exits when done — run the script **again** to translate.
 
 For Pro, paste [`scripts/dist/SmartTranslatePro.js`](scripts/dist/SmartTranslatePro.js) instead.
 
@@ -39,7 +41,9 @@ Run automated checks (bundler, installers, WebView HTML, blank-screen regression
 node tools/test-smarttranslate.mjs
 ```
 
-## Install (modular — multiple scripts)
+## Install (modular — developers only)
+
+Not for end users or friends — use the installer above.
 
 `importModule` only works if each dependency exists as its **own Scriptable script** with the **exact** name (no spaces, matching capitalization). Scriptable does **not** load modules from this git repo folder automatically.
 

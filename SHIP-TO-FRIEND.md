@@ -7,11 +7,11 @@ Use this when someone has **only an iPhone** — no Scriptable yet, no Cursor, n
 1. **Copy the message** from [`SHIP-TO-FRIEND.txt`](SHIP-TO-FRIEND.txt) into iMessage, WhatsApp, or email.
 2. **Before sending:** replace `REPLACE_THIS_LINE_WITH_YOUR_DEEPL_KEY_BEFORE_SENDING` with your DeepL key **only in the message you send** — do not commit your real key to GitHub.
 3. Optional: also send the full guide link:
-   https://github.com/CMRNCHN/smart_translate/blob/cursor/scriptable-only-bundler/GET-STARTED-IPHONE.md
+   https://github.com/CMRNCHN/smart_translate/blob/main/GET-STARTED-IPHONE.md
 
 ## Installer link (stable)
 
-https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/install-smarttranslate.js
+https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/install-smarttranslate.js
 
 ## Why the DeepL key is not in the repo
 
@@ -27,7 +27,13 @@ Delete the key line from the message and tell them to sign up for a free DeepL k
 
 | Choice | What they get |
 |--------|----------------|
-| **SmartTranslate (v1)** | Translate, speak, conversation mode |
-| **SmartTranslate Pro** | Above + library, people, exports |
+| **Install SmartTranslate (v1)** | Translate, speak, conversation mode |
+| **Install SmartTranslate Pro** | Above + library, people, exports |
 
-Both are included in the one installer — they pick at install time.
+Both are included in the one installer — they tap one of those two buttons at install time.
+
+## What trips new users up
+
+- **iCloud Drive must be on** (and allowed for Scriptable) — the installer and app save there.
+- **First launch is setup only** (DeepL key + languages), then the app exits. They run it **a second time** to translate.
+- They need a **DeepL API key** (free API keys end in `:fx`), not just a DeepL Translator login.
