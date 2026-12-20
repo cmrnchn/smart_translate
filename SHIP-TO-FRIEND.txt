@@ -6,6 +6,8 @@ STEP 1 — Install Scriptable (free)
 1. Open the App Store
 2. Search: Scriptable (by Simon Støvring)
 3. Install and open it once
+4. Make sure iCloud Drive is ON and allowed for Scriptable
+   (Settings → your name → iCloud → iCloud Drive). It's required.
 
 https://apps.apple.com/app/scriptable/id1405459188
 
@@ -13,30 +15,37 @@ https://apps.apple.com/app/scriptable/id1405459188
 STEP 2 — Install SmartTranslate (one time)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 1. Open this link in Safari on your iPhone:
-https://raw.githubusercontent.com/CMRNCHN/smart_translate/cursor/scriptable-only-bundler/scripts/dist/install-smarttranslate.js
+https://raw.githubusercontent.com/CMRNCHN/smart_translate/main/scripts/dist/install-smarttranslate.js
 
 2. When the code page loads: Select All → Copy
 3. Open Scriptable → tap + → new script (any name)
 4. Delete the default text → Paste → tap ▶ Run
-5. Choose SmartTranslate (v1) or SmartTranslate Pro
+5. Tap one button:
+   - Install SmartTranslate (v1) — translate, speak, conversation
+   - Install SmartTranslate Pro — same + library, people, export
 
 The installer deletes itself. Next time, run SmartTranslate from your Scriptable list.
 
 Full guide (if you get stuck):
-https://github.com/CMRNCHN/smart_translate/blob/cursor/scriptable-only-bundler/GET-STARTED-IPHONE.md
+https://github.com/CMRNCHN/smart_translate/blob/main/GET-STARTED-IPHONE.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 STEP 3 — DeepL API key (when the app asks)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Paste this key when SmartTranslate prompts you (one time — it saves on your phone):
+Paste THIS key (replace the line below BEFORE you send this text):
 
 REPLACE_THIS_LINE_WITH_YOUR_DEEPL_KEY_BEFORE_SENDING
 
-You can skip ElevenLabs if asked — Apple voice works fine.
+⚠️ If you still see REPLACE_THIS…, the sender forgot the key — get your own free DeepL API key:
+https://www.deepl.com/your-account/keys
+(Use an API key, not just a Translator login. Free keys often end in :fx.)
+
+Skip ElevenLabs if asked — Apple voice works fine.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 STEP 4 — Use it
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Scriptable → SmartTranslate → Run
+First launch = setup wizard, then it exits. That is normal.
+Open Scriptable → SmartTranslate → Run a second time to translate.
 
 Translate by typing, pasting, dictating, or conversation mode.

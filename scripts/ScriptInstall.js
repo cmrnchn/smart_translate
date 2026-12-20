@@ -6,7 +6,7 @@
 // 1. Edit INSTALLER below (or use a preconfigured install-*.js from scripts/dist/).
 // 2. Paste this entire file into Scriptable and run it once.
 //
-// Version: 2.0.0
+// Version: 2.0.1
 
 // ============================================================
 // CONFIGURE YOUR INSTALL
@@ -14,7 +14,7 @@
 
 const INSTALLER = {
   "title": "Script Installer",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "deleteSelf": true,
   "runAfterInstall": true,
   "confirmOverwrite": true,
@@ -25,7 +25,7 @@ const INSTALLER = {
 // INSTALLER RUNTIME (usually no need to edit below)
 // ============================================================
 
-const RUNTIME_VERSION = "2.0.0";
+const RUNTIME_VERSION = "2.0.1";
 
 function installerVersion() {
   return String(INSTALLER.version || RUNTIME_VERSION).trim();
@@ -198,9 +198,20 @@ async function showError(error) {
 async function presentItemMenu() {
   const alert = new Alert();
   alert.title = installerTitle();
-  alert.message = INSTALLER.deleteSelf
-    ? "Choose what to install. Bundle versions are shown on each option. This installer script will be removed afterward."
-    : "Choose what to install. Bundle versions are shown on each option.";
+  const itemLines = (INSTALLER.items || [])
+    .map((item) => {
+      const name = item.label || item.scriptName;
+      const desc = item.description ? ` — ${item.description}` : "";
+      const ver = item.bundleVersion ? `\n  (${item.bundleVersion})` : "";
+      return `• ${name}${desc}${ver}`;
+    })
+    .join("\n");
+  const tail = INSTALLER.deleteSelf
+    ? "This installer script will be removed afterward."
+    : "";
+  alert.message = ["Choose what to install:", itemLines, tail]
+    .filter(Boolean)
+    .join("\n\n");
 
   for (const item of INSTALLER.items) {
     alert.addAction(`Install ${item.label || item.scriptName}`);
